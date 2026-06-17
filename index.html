@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classical Cipher Visualizer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Animated grid background -->
+  <div class="grid-bg"></div>
+  <div class="scanline"></div>
+
+  <div class="app-wrapper">
+
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-glyph">⬡</div>
+      <div>
+        <h1 class="app-title">CLASSICAL CIPHER <span class="title-accent">VISUALIZER</span></h1>
+        <p class="app-subtitle">Encrypt · Decrypt · Decode the Algorithm</p>
+      </div>
+      <div class="header-glyph">⬡</div>
+    </header>
+
+    <!-- CIPHER SELECTION -->
+    <section class="cipher-select-bar">
+      <span class="bar-label">SELECT CIPHER</span>
+      <div class="cipher-tabs" id="cipherTabs">
+        <button class="cipher-tab active" data-cipher="caesar">
+          <span class="tab-icon">Ⅰ</span> Caesar
+        </button>
+        <button class="cipher-tab" data-cipher="vigenere">
+          <span class="tab-icon">Ⅱ</span> Vigenère
+        </button>
+        <button class="cipher-tab" data-cipher="mono">
+          <span class="tab-icon">Ⅲ</span> Monoalphabetic
+        </button>
+      </div>
+    </section>
+
+    <!-- MAIN GRID -->
+    <main class="main-grid">
+
+      <!-- LEFT: Input Panel -->
+      <section class="panel input-panel">
+        <div class="panel-header">
+          <span class="panel-badge">INPUT</span>
+          <h2 class="panel-title">Plaintext &amp; Key</h2>
+        </div>
+
+        <!-- Key config (changes per cipher) -->
+        <div class="key-config" id="keyConfig">
+          <!-- Dynamically rendered -->
+        </div>
+
+        <!-- Plaintext -->
+        <div class="field-group">
+          <label class="field-label" for="plaintext">PLAINTEXT</label>
+          <textarea id="plaintext" class="cyber-textarea" placeholder="Enter your message here..." rows="5"></textarea>
+        </div>
+
+        <!-- Actions -->
+        <div class="action-row">
+          <button class="btn btn-primary" id="encryptBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            ENCRYPT
+          </button>
+          <button class="btn btn-secondary" id="decryptBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+            DECRYPT
+          </button>
+          <button class="btn btn-ghost" id="resetBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 101.85-4.18L1 10"/></svg>
+            RESET
+          </button>
+        </div>
+      </section>
+
+      <!-- CENTER: Visualization -->
+      <section class="panel viz-panel">
+        <div class="panel-header">
+          <span class="panel-badge viz-badge">LIVE</span>
+          <h2 class="panel-title">Step-by-Step Visualization</h2>
+        </div>
+        <div id="vizContainer" class="viz-container">
+          <div class="viz-placeholder">
+            <div class="placeholder-icon">◈</div>
+            <p>Enter a message and click Encrypt or Decrypt to see the cipher in action.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Output Panel -->
+      <section class="panel output-panel">
+        <div class="panel-header">
+          <span class="panel-badge output-badge">OUTPUT</span>
+          <h2 class="panel-title">Ciphertext Result</h2>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="ciphertext">CIPHERTEXT</label>
+          <textarea id="ciphertext" class="cyber-textarea output-textarea" placeholder="Encrypted output appears here..." rows="5" readonly></textarea>
+        </div>
+
+        <div class="copy-row">
+          <button class="btn btn-outline" id="copyBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            COPY OUTPUT
+          </button>
+          <button class="btn btn-outline" id="swapBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16V4m0 0L3 8m4-4l4 4"/><path d="M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
+            USE AS INPUT
+          </button>
+        </div>
+
+        <!-- Cipher info card -->
+        <div class="info-card" id="cipherInfo">
+          <div class="info-title" id="infoTitle">Caesar Cipher</div>
+          <p class="info-desc" id="infoDesc">Shifts each letter by a fixed number of positions in the alphabet. Named after Julius Caesar, who used it to protect military messages.</p>
+          <div class="info-stat">
+            <span class="stat-label">Key Space</span>
+            <span class="stat-value" id="infoKeySpace">25 possible keys</span>
+          </div>
+          <div class="info-stat">
+            <span class="stat-label">Security</span>
+            <span class="stat-value security-low">Very Low — Brute Force</span>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+  </div>
+
+  <script src="ciphers.js"></script>
+  <script src="visualizer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
